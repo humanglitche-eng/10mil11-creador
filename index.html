@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armá tu lámpara a medida — 10Mil11, Lámparas con Amor</title>
+<meta name="description" content="Elegí la forma, el tamaño, el color del hierro y enhebrá los caireles uno por uno. Mirá tu lámpara en 3D y pedí presupuesto al taller de 10Mil11, en La Plata.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Armá tu lámpara a medida — 10Mil11">
+<meta property="og:description" content="Elegí forma, tamaño y color, enhebrá los caireles y mirala en 3D.">
+<meta property="og:url" content="https://creador.10mil11.com/">
+<meta property="og:image" content="https://creador.10mil11.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://creador.10mil11.com/">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Elsie&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('10mil11:luz')==='0')document.documentElement.classList.add('dia')}catch(_){}</script>
+<link rel="stylesheet" href="creador.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="https://www.10mil11.com/">10Mil11<small>Lámparas con Amor</small></a>
+  <button type="button" class="deshacer" id="deshacer" disabled>Deshacer</button>
+  <button type="button" class="llave" id="luz" role="switch" aria-checked="true"><span>Luz</span><i></i></button>
+</header>
+<main>
+  <section class="escena" aria-label="Tu lámpara">
+    <div class="rayos" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div>
+    <canvas id="c" role="img" aria-label="Tu lámpara en 3D"></canvas>
+    <svg id="plano" hidden role="img" aria-label="Tu lámpara a escala en la habitación"></svg>
+    <p class="falla" id="falla" hidden>Este navegador no puede mostrar el 3D. Igual podés armarla y pedir el presupuesto.</p>
+    <div class="vistas" role="group" aria-label="Vista"><button type="button" class="tab" data-v="3d" aria-pressed="true">De cerca</button><button type="button" class="tab" data-v="casa" aria-pressed="false">En tu casa</button></div>
+    <p class="datos" id="datos" aria-live="polite"></p>
+  </section>
+
+  <div class="panel" id="panel">
+    <div class="intro"><h1>Armá tu lámpara</h1>
+      <p>Empezá por una que ya hacemos y cambiale lo que quieras.</p>
+      <div class="modelos" id="modelos"></div></div>
+
+    <section id="pCasa" hidden><h2>Tu casa</h2>
+      <label class="regla"><span>Alto del techo <b id="techoV"></b></span><input type="range" id="techo" min="220" max="420" step="5"></label>
+      <label class="regla" id="lMesa"><span>Largo de la mesa <b id="mesaV"></b></span><input type="range" id="mesa" min="80" max="320" step="10"></label>
+      <label class="regla" id="lCadena"><span>Largo de la cadena <b id="cadenaV"></b></span><input type="range" id="cadena" min="10" max="250" step="1"></label>
+      <p class="consejo" id="consejo" aria-live="polite"></p></section>
+
+    <section><h2>Forma y tamaño</h2>
+      <div class="formas" id="formas" role="group" aria-label="Forma"></div>
+      <div id="medidas"></div></section>
+
+    <section><h2>Hierro</h2><div class="muestras" id="hierros" role="group" aria-label="Color del hierro"></div></section>
+
+    <section id="pTira"><h2>Caireles</h2>
+      <p class="baja">Esta tira se repite en toda la vuelta. Tocá un cairel para sumarlo. Tocá uno de la tira para moverlo, cambiarlo o sacarlo.</p>
+      <label class="tilde" id="lIgual"><input type="checkbox" id="igual"> Igual en todos los pisos</label>
+      <div class="tabs" id="tPisos" role="group" aria-label="Piso"></div>
+      <div class="tabs" id="tTiras" role="group" aria-label="Tira"></div>
+      <div class="telar">
+        <div class="hilo"><div id="tira" role="listbox" aria-label="Tira de caireles, de arriba hacia abajo" tabindex="0"></div><p id="largo"></p></div>
+        <div>
+          <p class="baja chico" id="solo14">Color, solo en el octogonal de 14 mm</p>
+          <div class="muestras cristal" id="colores" role="group" aria-labelledby="solo14"></div>
+          <div class="acciones" id="acciones"></div>
+          <div class="bandeja" id="bandeja" role="group" aria-label="Sumar un cairel"></div>
+        </div>
+      </div>
+      <p class="aviso" id="aviso" role="status"></p></section>
+
+    <section id="pedir"><h2>Tu lámpara</h2>
+      <dl id="ficha"></dl>
+      <p class="baja" id="parecida"></p>
+      <label class="nota">¿Algo más que tengamos que saber? <textarea id="nota" rows="3" maxlength="400" placeholder="Para qué ambiente es, a qué ciudad va, otro color…"></textarea></label>
+      <a class="btn" id="wa" href="https://wa.me/5492214545088" target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a>
+      <div class="dos"><button type="button" class="btn linea" id="copiar">Copiar el link</button><button type="button" class="btn linea" id="foto">Guardar la foto</button></div>
+      <p class="baja">Se abre WhatsApp con el detalle y un link a tu diseño. El 3D es una representación: el taller confirma medidas, caireles y precio antes de empezar.</p></section>
+  </div>
+</main>
+<a class="btn fijo" id="fijo" href="#pedir">Pedir presupuesto</a>
+<script src="modelos.js"></script>
+<script src="creador.js"></script>
+</body>
+</html>
